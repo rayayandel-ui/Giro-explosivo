@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GIRO EXPLOSIVO</title>
+<style>
+body {
+  margin: 0;
+  padding: 25px 15px;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #090919, #241044);
+  color: white;
+  text-align: center;
+}
+h1 {
+  color: #ffd700;
+  font-size: 34px;
+}
+.wheel {
+  width: 260px;
+  height: 260px;
+  max-width: 75vw;
+  max-height: 75vw;
+  margin: 30px auto;
+  border-radius: 50%;
+  border: 8px solid #ffd700;
+  background: conic-gradient(
+    #e63946 0deg 60deg,
+    #235789 60deg 120deg,
+    #6a4c93 120deg 180deg,
+    #198754 180deg 240deg,
+    #f4a261 240deg 300deg,
+    #d63384 300deg 360deg
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  transition: transform 4s ease-out;
+}
+button {
+  background: #ffd700;
+  color: #171326;
+  border: none;
+  border-radius: 12px;
+  padding: 15px 28px;
+  font-size: 18px;
+  font-weight: bold;
+}
+#resultado {
+  font-size: 23px;
+  color: #ffd700;
+  margin: 25px;
+}
+</style>
+</head>
+<body>
+
+<h1>GIRO EXPLOSIVO</h1>
+<p>¡La diversión está a punto de comenzar!</p>
+
+<div class="wheel" id="ruleta">🎯</div>
+
+<button onclick="girar()">¡GIRAR!</button>
+
+<div id="resultado">¿Qué te tocará?</div>
+
+<p>Ruleta recreativa de retos divertidos.</p>
+<p>Sin apuestas ni dinero.</p>
+
+<script>
+const opciones = [
+  "Cuenta un chiste 😂",
+  "Imita un animal 🐒",
+  "Di tres palabras bonitas ⭐",
+  "Inventa un apodo divertido 😎",
+  "Haz una pregunta curiosa 🤔",
+  "¡Elige la próxima canción! 🎵"
+];
+
+let girando = false;
+let vueltas = 0;
+
+function girar() {
+  if (girando) return;
+
+  girando = true;
+  const indice = Math.floor(Math.random() * opciones.length);
+  vueltas += 1800 + Math.random() * 900;
+
+  document.getElementById("ruleta").style.transform =
+    `rotate(${vueltas}deg)`;
+
+  document.getElementById("resultado").textContent =
+    "¡Girando...!";
+
+  setTimeout(() => {
+    document.getElementById("resultado").textContent =
+      opciones[indice];
+    girando = false;
+  }, 4100);
+}
+</script>
+
+</body>
+</html>
